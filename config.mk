@@ -5,7 +5,9 @@
 PYTHON ?= python3
 CXX ?= g++
 AR ?= ar
-BUILD_MAKE ?= make
+# GNU Make 4.4 defaults to a FIFO jobserver in /tmp, which is unavailable in
+# the OJ sandbox. The wrapper selects its portable pipe-based jobserver instead.
+BUILD_MAKE ?= $(FRAMEWORK_DIR)/gnu-make-pipe.sh
 
 # Course hardware tools (Linux x86-64 / x86-64 WSL2).
 # Set APPIMAGE= to use only native tools.
@@ -37,7 +39,9 @@ SIM ?=
 # SIM = /absolute/path/to/my-simulator
 
 # Other overrides accepted here or on the command line:
-# JOBS = 4
+# The generated C++ build is memory-heavy. Keep two jobs to stay below the
+# OJ memory limit while retaining parallel compilation speed.
+JOBS ?= 2
 # TESTCASES = /path/to/testcases
 # FILELIST = verilog/filelist.f
 # BUILD = build
